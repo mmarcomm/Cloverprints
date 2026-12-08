@@ -160,11 +160,11 @@
     bottom: 0.75rem;
     right: 0.75rem;
     background: rgba(255,255,255,0.92);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--cor-linha);
     border-radius: 999px;
     padding: 0.3rem 0.7rem;
     font-size: 12px;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     display: inline-flex;
     align-items: center;
     gap: 5px;
@@ -239,7 +239,7 @@
 
 .price-compare {
     font-size: 18px;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     text-decoration: line-through;
 }
 
@@ -310,7 +310,7 @@
 }
 
 .swatch.active {
-    box-shadow: 0 0 0 2px var(--se);
+    box-shadow: 0 0 0 2px var(--cor-foco);
 }
 
 /* ---- Size selector ---- */
@@ -341,7 +341,7 @@
 .size-btn:focus-visible,
 .swatch:focus-visible,
 .size-guide-link:focus-visible {
-    outline: 2px solid var(--se);
+    outline: 2px solid var(--cor-foco);
     outline-offset: 2px;
 }
 
@@ -374,7 +374,7 @@
 }
 
 .cta-primary:hover {
-    background-color: #12462A;   /* o floresta escurecido — branco por cima da 10,85:1 */
+    background-color: var(--cor-acao-hover);   /* o floresta escurecido — branco por cima da 10,85:1 */
     box-shadow: 0 4px 14px rgba(24, 91, 55, 0.26);
     transform: none;
 }
@@ -385,8 +385,8 @@
 }
 
 .cta-primary:disabled {
-    background-color: #e5e7eb;
-    color: #4b5563;
+    background-color: var(--cor-linha);
+    color: var(--cor-texto-2);
     cursor: not-allowed;
     transform: none;
     box-shadow: none;
@@ -450,7 +450,7 @@
 .size-guide-modal td {
     text-align: left;
     padding: 0.5rem;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--cor-linha);
 }
 
 .size-guide-close {
@@ -471,7 +471,7 @@
 }
 
 .stock-note.out {
-    color: #b91c1c;
+    color: var(--cor-erro);
 }
 
 /* ---- Shipping / trust row ---- */
@@ -482,7 +482,7 @@
     gap: 2.5rem;
     padding: 0;
     font-size: 13px;
-    color: #4b5563;
+    color: var(--cor-texto-2);
 }
 
 .trust-row div {
@@ -503,11 +503,11 @@
 
 /* ---- Accordion (materials / care / shipping) ---- */
 .accordion {
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--cor-linha);
 }
 
 .accordion-item {
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--cor-linha);
 }
 
 .accordion-item:last-child {
@@ -555,7 +555,7 @@
     min-height: 0;
     overflow: hidden;
     padding: 0;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     font-size: 14px;
     line-height: 1.6;
     opacity: 0;
@@ -583,7 +583,7 @@
     text-align: center;
     gap: 0.5rem;
     padding: 2.5rem 1.5rem;
-    border: 1px dashed #e5e7eb;
+    border: 1px dashed var(--cor-linha);
     border-radius: 0.5rem;
     background: #fafafa;
 }
@@ -628,14 +628,14 @@
 .sticky-cta .price-current {
     font-size: 20px;
     font-weight: 700;
-    color: #212427;
+    color: var(--cor-texto);
     line-height: 1.1;
 }
 
 .sticky-size-label {
     font-size: 11px;
     font-weight: 400;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     letter-spacing: 0.03em;
     text-transform: uppercase;
 }
@@ -675,8 +675,8 @@
 .product-nav__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    border-top: 1px solid #e5e7eb;
-    border-bottom: 1px solid #e5e7eb;
+    border-top: 1px solid var(--cor-linha);
+    border-bottom: 1px solid var(--cor-linha);
 }
 
 .product-nav__btn {
@@ -686,11 +686,11 @@
     min-width: 0;  /* lets the name ellipsis instead of stretching the column */
     padding: 1.125rem 1.25rem;
     text-decoration: none;
-    color: #212427;
+    color: var(--cor-texto);
     transition: background 0.15s ease;
 }
 
-.product-nav__btn--prev { border-right: 1px solid #e5e7eb; }
+.product-nav__btn--prev { border-right: 1px solid var(--cor-linha); }
 
 /* Mirror the next button so its arrow sits on the outer edge */
 .product-nav__btn--next {
@@ -704,11 +704,11 @@
     flex: none;
     font-size: 1rem;
     line-height: 1;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     transition: color 0.15s ease, transform 0.15s ease;
 }
 
-.product-nav__btn:hover .product-nav__arrow { color: var(--se); }
+.product-nav__btn:hover .product-nav__arrow { color: var(--cor-acao); }
 .product-nav__btn--prev:hover .product-nav__arrow { transform: translateX(-2px); }
 .product-nav__btn--next:hover .product-nav__arrow { transform: translateX(2px); }
 
@@ -726,14 +726,14 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #4b5563;
+    color: var(--cor-texto-2);
 }
 
 .product-nav__name {
     max-width: 100%;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: #212427;
+    color: var(--cor-texto);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

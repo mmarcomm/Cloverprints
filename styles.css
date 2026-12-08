@@ -20,8 +20,9 @@
     /*off-white*/
 
 	/* ---- Cores da marca (identidade verde) ----
-	   Adicionadas, não substituem nada: o cyan acima continua a governar o
-	   site. Estas servem o logótipo e o que vier a assentar nele. */
+	   O verde-floresta passou a ser a cor de ação do site, através de
+	   --cor-acao (ver "Cores por papel" mais abaixo). O ciano acima
+	   mantém-se definido para fundos escuros e para quem ainda o use. */
 	--verde-floresta: #185B37;
 	/*verde principal — 8,11:1 sobre branco, passa AAA para texto grande e AA para corpo*/
 	--verde-rebento: #49DE78;
@@ -29,6 +30,44 @@
 	  sobre o #212427 do site dá 8,92:1, e é aí que funciona*/
 	--texto-marca: #1C2A21;
 	/*preto esverdeado do logótipo — 8,56:1 sobre o rebento*/
+
+	/* ==================================================================
+	   CORES POR PAPEL
+	   ------------------------------------------------------------------
+	   O resto do CSS usa estas variáveis em vez de hexadecimais escritos
+	   à mão. Cada variável diz para que serve a cor, não qual é a cor.
+	   Para mudar a cor de ação em todo o site, basta mudar --cor-acao.
+
+	   Porquê: o ciano #00BFFF era usado como texto e contorno de foco em
+	   fundo claro, com 2,09:1 em #FDFDFD e 1,93:1 em #F4F4F4. A WCAG pede
+	   4,5:1 para texto (1.4.3) e 3:1 para contornos e estados (1.4.11).
+	   Havia também duas cores de ação: botões verdes e links ciano.
+
+	   Opções para --cor-acao (contraste em #FDFDFD / #F4F4F4):
+	     A) var(--verde-floresta)  #185B37  7,97:1 / 7,37:1   << aplicada
+	        Uma só cor de ação, a da marca, igual ao CTA de compra.
+	     B) #0078A1  4,91:1 / 4,54:1
+	        Mantém o tom do ciano, escurecido até passar AA. Fica no limite:
+	        abaixo de 14px em peso 300 lê-se pior.
+	     C) var(--texto-marca)  #1C2A21
+	        Destaque sóbrio; a ação passa a distinguir-se pelo sublinhado
+	        ou pelo peso, não pela cor.
+	   Em todas as opções o ciano #00BFFF pode continuar como cor de
+	   marca sobre fundo escuro (7,35:1 em #212427), via --cor-destaque-escuro.
+	   ================================================================== */
+	--cor-texto: var(--fo);          /* texto principal: 15,33:1 em #FDFDFD */
+	--cor-texto-2: #4B5563;          /* texto secundário: 6,87:1 em #F4F4F4.
+	                                    Opção: substituir também os #6B7280
+	                                    (4,40:1 em #F4F4F4, falha por pouco). */
+	--cor-fundo: var(--si);          /* secções, cabeçalho e páginas legais */
+	--cor-fundo-2: var(--fi);        /* fundo do body */
+	--cor-fundo-escuro: var(--fo);   /* banners, cartões escuros e botões pretos */
+	--cor-linha: #E5E7EB;            /* divisórias e contornos decorativos */
+	--cor-acao: var(--verde-floresta);   /* links, números, estados ativos, CTA */
+	--cor-acao-hover: #12462A;           /* hover da ação: 10,67:1 em #FDFDFD */
+	--cor-foco: var(--verde-floresta);   /* contorno de foco: 7,97:1, acima dos 3:1 */
+	--cor-destaque-escuro: var(--st);    /* ciano, SÓ sobre fundo escuro */
+	--cor-erro: #B91C1C;                 /* 6,36:1 em #FDFDFD */
 }
 
 /* Num ecrã de gama larga o rebento pode ir mais longe do que o sRGB permite:
@@ -122,7 +161,7 @@ h2 {
 
 	/*para títulos do tipo - */
 h4 {
-	color: var(--se);
+	color: var(--cor-acao);
 	font-size: 24px;
 	line-height: normal;
 	font-weight: 500;
@@ -133,7 +172,7 @@ h4 {
         /* ---- Hero Banner ---- */
         .banner {
             width: 100%;
-            background-color: #212427;
+            background-color: var(--cor-fundo-escuro);
             padding: 4rem 1.5rem 4.5rem;
         }
 
@@ -246,7 +285,7 @@ h4 {
             gap: 0.5rem 1rem;
             margin-bottom: 2rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid var(--cor-linha);
         }
 
         .section-title {
@@ -254,7 +293,7 @@ h4 {
             font-weight: 500;
             letter-spacing: 0.08em;
             text-transform: uppercase;
-            color: #212427;
+            color: var(--cor-texto);
         }
 
         .section-badge {
@@ -262,7 +301,7 @@ h4 {
             font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: #4b5563;
+            color: var(--cor-texto-2);
         }
 
         .product-grid {
@@ -312,14 +351,14 @@ h4 {
         .product-name {
             font-size: 1rem;
             font-weight: 500;
-            color: #212427;
+            color: var(--cor-texto);
             margin-bottom: 0.3rem;
         }
 
         .product-category {
             display: block;
             font-size: 0.6875rem;
-            color: #4b5563;
+            color: var(--cor-texto-2);
             text-transform: uppercase;
             letter-spacing: 0.12em;
             margin-bottom: 0.75rem;
@@ -329,14 +368,14 @@ h4 {
             display: block;
             font-size: 0.9375rem;
             font-weight: 400;
-            color: #212427;
+            color: var(--cor-texto);
         }
 
         .product-badge {
             position: absolute;
             top: 0.75rem;
             left: 0.75rem;
-            background: #212427;
+            background: var(--cor-fundo-escuro);
             color: #fff;
             font-size: 0.625rem;
             font-weight: 600;
@@ -389,7 +428,7 @@ h4 {
         }
 
         .footer-bottom {
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid var(--cor-linha);
             padding-top: 2rem;
             text-align: center;
             color: #6b7280;

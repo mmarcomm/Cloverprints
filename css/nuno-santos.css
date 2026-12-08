@@ -51,7 +51,7 @@
 .ns-hero__title {
     font-size: clamp(2.25rem, 6vw, 4rem);
     font-weight: 200;
-    color: #212427;
+    color: var(--cor-texto);
     line-height: 1.02;
     letter-spacing: -0.025em;
     margin-bottom: 1.5rem;
@@ -60,7 +60,7 @@
 .ns-hero__tagline {
     font-size: clamp(1rem, 2vw, 1.1875rem);
     font-weight: 300;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     line-height: 1.65;
     max-width: 34rem;
     margin-bottom: 1.75rem;
@@ -73,7 +73,7 @@
     font-size: 0.8125rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     font-weight: 500;
 }
 
@@ -126,7 +126,7 @@
 .ns-section__title {
     font-size: clamp(1.5rem, 4vw, 2.25rem);
     font-weight: 300;
-    color: #212427;
+    color: var(--cor-texto);
     line-height: 1.15;
     letter-spacing: -0.01em;
     margin-top: 0.75rem;
@@ -140,7 +140,7 @@
 .ns-section__lead {
     font-size: 1rem;
     line-height: 1.75;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     max-width: 42rem;
     margin: 1.5rem 0 2.5rem;
 }
@@ -159,7 +159,7 @@
     border-radius: 0.9rem;
     overflow: hidden;
     box-shadow: 0 24px 60px rgba(0,0,0,0.16);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--cor-linha);
     background: #fff;
     text-decoration: none;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -176,7 +176,7 @@
     gap: 0.5rem;
     padding: 0.85rem 1.1rem;
     background: #f3f4f6;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--cor-linha);
 }
 
 .ns-browser__dot {
@@ -194,7 +194,7 @@
     margin-left: 0.75rem;
     flex: 1;
     background: #fff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--cor-linha);
     border-radius: 2rem;
     padding: 0.4rem 1rem;
     font-size: 0.8125rem;
@@ -239,7 +239,7 @@
     align-items: center;
     gap: 0.5rem;
     background: #fff;
-    color: #212427;
+    color: var(--cor-texto);
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -282,7 +282,7 @@
 
 .ns-note {
     padding: 1.5rem 0;
-    border-bottom: 1px solid #e5e7eb;
+    border-bottom: 1px solid var(--cor-linha);
 }
 
 .ns-note:first-child {
@@ -304,7 +304,7 @@
 .ns-note__desc {
     font-size: 0.9375rem;
     line-height: 1.75;
-    color: #4b5563;
+    color: var(--cor-texto-2);
 }
 
 /* ---- Social feed ---- */

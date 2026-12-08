@@ -103,7 +103,7 @@
 .ls-section__title {
     font-size: clamp(1.625rem, 4vw, 2.375rem);
     font-weight: 300;
-    color: #212427;
+    color: var(--cor-texto);
     line-height: 1.15;
     letter-spacing: -0.01em;
     margin-top: 0.75rem;
@@ -327,7 +327,7 @@
 .ls-mural-card__title {
     font-size: 1rem;
     font-weight: 500;
-    color: #212427;
+    color: var(--cor-texto);
     margin-bottom: 0.5rem;
     line-height: 1.3;
 }
@@ -413,7 +413,7 @@
 .ls-del__title {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #212427;
+    color: var(--cor-texto);
     margin-bottom: 0.4rem;
     line-height: 1.35;
 }
@@ -455,12 +455,12 @@
 .ls-team-member__name {
     font-size: 0.9375rem;
     font-weight: 500;
-    color: #212427;
+    color: var(--cor-texto);
 }
 
 .ls-team-member__role {
     font-size: 0.75rem;
-    color: #4b5563;
+    color: var(--cor-texto-2);
     letter-spacing: 0.04em;
 }
 

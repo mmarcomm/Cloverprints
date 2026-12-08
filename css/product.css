@@ -138,11 +138,11 @@
 .product-status {
     font-size: 0.875rem;
     font-weight: 500;
-    color: var(--se);
+    color: var(--cor-acao);
 }
 
 .cta-primary {
-    background-color: var(--se);
+    background-color: var(--cor-acao);
     color: white;
     padding: 1rem 3rem;
     font-size: 1.125rem;
@@ -157,7 +157,7 @@
 }
 
 .cta-primary:hover {
-    background-color: var(--th);
+    background-color: var(--cor-acao-hover);
     transform: scale(1.05);
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
@@ -214,7 +214,7 @@
 }
 
 .form-input:focus-visible {
-    outline: 2px solid var(--se);
+    outline: 2px solid var(--cor-foco);
     outline-offset: 2px;
     border-color: #000;
 }

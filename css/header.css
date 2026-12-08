@@ -70,7 +70,7 @@ header {
 
 .nav-desktop ul li a {
     text-decoration: none;
-    color: #212427;
+    color: var(--cor-texto);
     text-transform: uppercase;
     font-size: 20px;
     font-weight: 300;
@@ -86,7 +86,7 @@ header {
 }
 
 .nav-desktop ul li a.activemenu {
-    color: var(--se);
+    color: var(--cor-acao);
 }
 
 /* Transparent at rest, black on hover, with both the width and the colour
@@ -139,7 +139,7 @@ header {
     justify-content: center;
     width: 42px;      /* hit area only — nothing is painted on it */
     height: 42px;
-    color: #212427;
+    color: var(--cor-texto);
     text-decoration: none;
     transform: translateY(3px);
 }
@@ -169,7 +169,7 @@ header {
 }
 
 .cart-button:focus-visible {
-    outline: 2px solid var(--se);
+    outline: 2px solid var(--cor-foco);
     outline-offset: 2px;
     border-radius: 4px;
 }
@@ -184,7 +184,7 @@ header {
     position: absolute;
     top: 9px;
     left: 25px;
-    color: var(--se);
+    color: var(--cor-acao);
     font-size: 13px;
     font-weight: 800;
     line-height: 1;
@@ -296,7 +296,7 @@ header {
         border: none;
         cursor: pointer;
         border-radius: 8px;
-        color: #212427;
+        color: var(--cor-texto);
         transition: background 0.15s ease;
         position: relative;
         z-index: 101;
@@ -371,9 +371,9 @@ header {
         font-weight: 400;
         text-transform: uppercase;
         letter-spacing: 0.07em;
-        color: #212427;
+        color: var(--cor-texto);
         text-decoration: none;
-        border-bottom: 1px solid #f4f4f4;
+        border-bottom: 1px solid var(--cor-fundo-2);
         transition: background 0.15s ease;
     }
 
@@ -387,7 +387,7 @@ header {
 
     .mobile-nav-list li a.activemenu {
         font-weight: 600;
-        color: var(--se);
+        color: var(--cor-acao);
     }
 }
 
