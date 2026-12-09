@@ -74,7 +74,7 @@ Method: every selector below was read in the CSS (file:line) and then measured a
 | 8 | Pillar and event card CTAs `.home-pillar__cta`, `.event-item__cta` | `css/home.css:239-247`, `css/projects.css:430` | 13px / 500 / uppercase (pillar); event CTA has no own styles | #212427 | #185B37 when the whole card is hovered | n/a | `link-action` (inside a card link) |
 | 9 | Breadcrumb `.breadcrumb a` | `css/product-detail.css:29-36`, `css/projects.css:379-386` | 13 to 14px / 400 | #6b7280 (4.75:1 on #FDFDFD, 4.40:1 on #F4F4F4) | #212427 | NONE | `link-text` quiet modifier (`link-muted`) |
 | 10 | On-dark inline links `.home-cta__meta a`, `.conectar__info-value` | `css/home.css:343-344`, `css/about.css:369-378` | 13 to 15px / 400 | rgba(255,255,255,.8), no underline | #fff | NONE | `link-inverse` |
-| 11 | Prev/next product strip `.product-nav__btn` | `css/product-detail.css:682-713` | 616x67, pad 18px 20px | #212427 on transparent | bg #f9fafb, arrow shifts 2px | NONE | `link-row` |
+| 11 | Prev/next product strip `.product-nav__btn` | `css/product-detail.css:682-713` | 616x67, pad 18px 20px (off-scale; snapped to 16px 24px in the contract, strip becomes about 64px high) | #212427 on transparent | bg #f9fafb, arrow shifts 2px | NONE | `link-row` |
 | 12 | `.size-guide-link` (a `<button>` styled as a link) | `css/product-detail.css:402-410` | 14px / 400, underline, Arial | #374151 | none | `outline 2px --cor-foco` (`:341-346`) | `link-text` (element stays `<button>`) |
 
 Summary of what the inventory shows: 11 live button treatments in 7 CSS files collapse into 6 kinds (primary, inverse, outline-inverse, dark, chip, icon) and 3 widths/forms. Only 4 of the 23 inventoried rows have any focus-visible treatment. Hover lift (`translateY(-2px)`) exists on 4 of the 11 and nowhere else. Buttons use 5 different radii (32px, 10px, 8px, 6.4px, 4px) and 4 different paddings.
@@ -89,14 +89,17 @@ Declared values (multiples of 4). Phase 2 owns the site-wide scale; Phase 1 intr
 |-------|-------|---------------------|
 | `--esp-1` (xs) | 4px | gap between icon and label if icon is tiny; underline offset is 3px (see exception) |
 | `--esp-2` (sm) | 8px | button gap (icon to label), gap between chips, vertical padding of `btn` md |
-| `--esp-3` (md) | 16px | gap between adjacent buttons (today 12 to 14px), sticky bar padding |
-| `--esp-4` (lg) | 24px | horizontal padding of `btn` md, horizontal padding of nav list items |
-| `--esp-5` (xl) | 32px | horizontal padding of `btn--lg` |
+| `--esp-3` (md) | 16px | gap between adjacent buttons (today 12 to 14px), sticky bar padding, vertical padding of `link-row` |
+| `--esp-4` (lg) | 24px | horizontal padding of `btn` md, horizontal padding of nav list items, horizontal padding of `link-row` |
+| `--esp-5` (xl) | 32px | horizontal padding of `btn--lg`, height of `btn--sm` |
 | `--esp-6` (2xl) | 48px | height of `btn--lg` |
 | `--esp-7` (3xl) | 64px | not used by Button or Link |
 
 Exceptions (each with a reason):
 - `--altura-toque: 44px`. Minimum height and width of every interactive element (project requirement, WCAG 2.5.8 target and beyond). 44 is not on the 4/8 scale but is a multiple of 4 and is the touch minimum, so it is a named token, not a magic number.
+- `--largura-cta: 420px`. Maximum width of the single full-width add-to-cart button on the product page (existing value, `product.css:308-315`; a multiple of 4). It is a cap on one component, not a layout spacing step.
+- Nav hit-area padding 12px (desktop link-nav horizontal, offset by an equal negative margin so layout does not move, as `header.css:84-85` does today with 10px). 12 is a multiple of 4 and is declared here as a named exception because it is not one of the seven tokens. Vertical size of nav and footer list links comes from `min-height: var(--altura-toque)` plus `padding-block: var(--esp-2)`, not from a magic number.
+- `btn--sm` height 32px (`--esp-5`): a token, no exception needed.
 - 1px borders and 2px focus outlines/underline rules are stroke widths, not spacing.
 - Underline offset 3px (`text-underline-offset`) is a type detail, not layout spacing.
 - Inline text links inside a sentence are exempt from the 44px target (WCAG 2.5.8 inline exception); links in lists, nav, footer columns and cards are not exempt and must reach 44px by padding.
@@ -110,11 +113,13 @@ Phase 3 owns the type scale. This phase declares only what Button and Link need,
 | Role | Size | Weight | Line Height |
 |------|------|--------|-------------|
 | Body link (inherits context) | inherits, normally 16px | 400 | 1.5 |
-| Button label md, link-action, link-nav (mobile list), link-footer | 14px (footer and nav lists 16px) | 500 (buttons, action links) / 400 (nav, footer) | 1.25 for buttons, 1.5 for links |
+| Button label md and `btn--sm` | 14px | 500 | 1.25 |
+| `link-action` ("Ver toda a loja →", card CTAs) | 14px (was 13px) | 500 | 1.5 |
+| `link-nav` mobile list, `link-footer`, `link-row` name | 16px (footer was 18px) | 400 | 1.5 |
 | Button label lg | 16px | 500 | 1.25 |
 | Nav link desktop only (deferred to Phase 3, kept as is) | 20px | 400 (today 300) | 1.2 |
 
-Sizes in this contract: 14, 16, 20 (20 is nav desktop only, not part of Button). Weights in this contract: exactly 2, regular 400 and medium 500. This retires the 200, 300, 600 and 800 weights from every button and link (footer links 200 to 400, nav 300 to 400, active mobile nav 600 to 500, cart count 800 is not a button and stays for Phase 3).
+Sizes in this contract: exactly 14, 16, 20 (20 is nav desktop only, not part of Button). The old 13px labels (`.ns-browser__cta`, `.home-link`, `.home-pillar__cta`) move to 14px. Weights in this contract: exactly 2, regular 400 and medium 500. This retires the 200, 300, 600 and 800 weights from every button and link (footer links 200 to 400, nav 300 to 400, active mobile nav 600 to 500, cart count 800 is not a button and stays for Phase 3).
 
 Rules every button and link follows:
 - `font-family: inherit` on every `<button>` (the product page buttons and size chips currently render in **Arial**, not Halyard; this is a bug the contract fixes).
@@ -174,7 +179,7 @@ One component, class `.btn`, in `styles.css`. Anatomy: optional leading icon, la
 | transition | `background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .1s ease` (removed under `prefers-reduced-motion: reduce`) |
 | cursor | `pointer` |
 | hover rule | only inside `@media (hover:hover)`, so touch devices never keep a stuck hover |
-| icon | 16px (md) / 17px (lg, matches the existing bag icon), `currentColor`, gap 8px |
+| icon | 16px, `currentColor`, gap 8px (the existing 17px bag icon snaps to 16px) |
 
 ### Kinds
 
@@ -196,8 +201,8 @@ Hover never moves the button. The `translateY(-2px)` lift on home/about buttons 
 |----------|--------|---------|
 | (none) md | 44px high, 14px label, padding-inline 24px | home and banner buttons, size-guide close, sticky CTA |
 | `btn--lg` | 48px high, 16px label, padding-inline 32px | PDP add-to-cart, form submit |
-| `btn--block` | `width:100%`, radius 10px (`--raio-bloco`); on the product page `max-width: 420px`, auto-width again from 768px up exactly as `product.css:335-337` does today | add-to-cart (page and sticky bar), nothing else |
-| `btn--sm` | 36px high, 13px label. Allowed **only** for decorative buttons that are not focusable because a parent link carries the click (the `ns-browser__cta` pill). Never on a `<button>` or `<a>` that is itself the target | `ns-browser__cta` |
+| `btn--block` | `width:100%`, radius 10px (`--raio-bloco`); on the product page `max-width: var(--largura-cta)` (420px), auto-width again from 768px up exactly as `product.css:335-337` does today | add-to-cart (page and sticky bar), nothing else |
+| `btn--sm` | 32px high (`--esp-5`), 14px label (was 35px high, 13px). Allowed **only** for decorative buttons that are not focusable because a parent link carries the click (the `ns-browser__cta` pill). Never on a `<button>` or `<a>` that is itself the target | `ns-browser__cta` |
 | `btn--chip` | min-width 48px, height 44px, radius `--raio-chip: 8px`, label 14px / 400 | size selector |
 
 ### Chip (size selector) states
@@ -223,7 +228,7 @@ Hover never moves the button. The `translateY(-2px)` lift on home/about buttons 
 | `.size-btn` | `btn btn--chip` | height 37px to 44px; border #d1d5db to #6B7280; font Halyard; radius 6.4px to 8px |
 | `.size-guide-close` | `btn btn--dark` | radius 6.4px to pill; height to 44px; font Halyard |
 | `.cart-button`, `.menu-button` | `btn btn--icon` | `menu-button` gains a focus ring (needs `tabindex`/ARIA review in Phase 5; the visual ring is defined now) |
-| `.ns-browser__cta` | `btn btn--inverse btn--sm` | none |
+| `.ns-browser__cta` | `btn btn--inverse btn--sm` | 35px high to 32px, label 13px to 14px |
 | `.hero-btn`, `.button`, `.button2`, `.submit-button`, `.formbutton`, `.form-button`, `.back-button` | deleted (dead) | none visible |
 
 ### Open visual choice (only one)
@@ -241,15 +246,16 @@ Five link kinds share one set of states. Class names avoid the existing `.link` 
 | Text (in sentences, legal, FAQ, size guide, footer text links) | `link-text` | prose, lists | colour `--cor-acao`, `text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px`, inherits size and weight | colour `--cor-acao-hover`, thickness 2px | same as hover | `outline: 2px solid var(--cor-foco); outline-offset: 2px; border-radius: 2px` | unchanged (no purple; the site is sober) |
 | Quiet text (breadcrumb, footer links) | `link-text link-muted` | breadcrumb, footer columns | colour `--cor-texto-2` (6.87:1 on #F4F4F4), underline | colour `--cor-texto`, thickness 2px | same | same ring | unchanged |
 | Action ("Ver toda a loja →", pillar and event CTAs) | `link-action` | section headers, cards | colour `--cor-acao`, 14px / 500, no underline at rest because the trailing arrow is the second cue; it is a standalone link, not inside a sentence | underline 1px, colour `--cor-acao-hover` | same | same ring | unchanged |
-| Navigation | `link-nav` | header desktop and mobile list | `--cor-texto`, uppercase, 20px / 400 (desktop, as today), 16px / 400 / ls 0.07em (mobile list); desktop hit area 42px becomes 44px (padding 12px) | desktop: 2px `--cor-texto` rule grows in under the label (existing, `header.css:97-117`); mobile list: bg #F9FAFB | same as hover | same ring (new, none exists) | n/a |
+| Navigation | `link-nav` | header desktop and mobile list | `--cor-texto`, uppercase, 20px / 400 (desktop, as today), 16px / 400 / ls 0.07em (mobile list); hit area 42px becomes 44px via `min-height: var(--altura-toque)` and 12px horizontal padding (declared exception); mobile list items pad 11px 24px become `min-height 44px; padding-block var(--esp-2); padding-inline var(--esp-4)` | desktop: 2px `--cor-texto` rule grows in under the label (existing, `header.css:97-117`); mobile list: bg #F9FAFB | same as hover | same ring (new, none exists) | n/a |
 | Nav current page | `link-nav` + `aria-current="page"` (replaces `.activemenu`) | | colour `--cor-acao`, weight 500 on mobile list | as nav | | | |
 | Inverse (on dark) | `link-inverse` | `.home-cta__meta a`, `.conectar__info-value` | rgba(255,255,255,.8) with 1px underline | #fff, underline 2px | same | `outline 2px #fff, offset 3px` | unchanged |
-| Row (prev / next product strip) | `link-row` | `.product-nav__btn` | `--cor-texto`, 18px vertical padding, border-top and bottom `--cor-linha` | bg #F9FAFB, arrow shifts 2px and turns `--cor-acao` | bg `--cor-linha` | inset ring: `outline 2px --cor-foco; outline-offset: -2px` | n/a |
+| Row (prev / next product strip) | `link-row` | `.product-nav__btn` | `--cor-texto`, padding `var(--esp-3) var(--esp-4)` (16px 24px; was 18px 20px), border-top and bottom `--cor-linha` | bg #F9FAFB, arrow shifts 2px and turns `--cor-acao` | bg `--cor-linha` | inset ring: `outline 2px --cor-foco; outline-offset: -2px` | n/a |
 
 Link rules:
 - Underline is always present on `link-text` and `link-inverse` (colour alone gives 1.9:1 against body text, below the 3:1 needed to identify a link by colour).
 - Footer social icon links (today 30x30, default blue) become `btn btn--icon` (44x44).
 - Footer and nav list links reach 44px high with padding; the `li` bottom margin is reduced by the same amount so the visual rhythm does not grow.
+- `link-row` spacing change is a visible change to approve on the canvas: padding 18px 20px becomes 16px 24px.
 - The one link-styled `<button>` (`size-guide-link`) keeps its element and takes `link-text`.
 - `a:hover { outline: 0 }` and `a:active { outline: 0 }` in `footer.css:149-155` must go, since they suppress focus rings on active links.
 
@@ -267,6 +273,8 @@ Design system canvas, in this order:
 5. **Ligações** — one row per kind with the same five states.
 6. **Mapa atual para novo** — the mapping table above as a table, each old selector next to the new variant (this is the check list the user ticks).
 
+Focal points (one primary action per screen): Início, above the fold: `btn--inverse` "Ver loja" over the hero photo, with the ghost "Conhecer o estúdio" as the quieter second action; further down the single `btn--dark` "Conhecer o estúdio" is the only filled button in its section. Produto: `btn--primary btn--lg btn--block` "Adicionar ao Carrinho" is the only green filled element on the screen; chips are outlined so the CTA stays dominant, and on mobile the sticky-bar CTA takes that role.
+
 Pages canvas: Início (index), Sobre, Loja, Produto, Projetos, Nuno Santos, Páginas legais, built from the components above, matching the live site. Width decision (Claude's discretion in CONTEXT): build **1440 and 390** for Início and Produto first (they contain every button kind: pills on photo, add-to-cart, chips, sticky bar, cart/menu icons); the other pages at 1440 only until the loop works.
 
 Tweak loop (TOOL-03), contract for the canvas and the code: every value in the Button and Link tables above is a named CSS custom property or a single class rule in `styles.css`. A tweak in Claude Design to one of them (a colour, the radius, a height) is applied by Claude by editing that one token or rule, and so reaches every page. Class names on the canvas elements equal the CSS class names (`btn btn--primary btn--lg`), so reading the artifact tells Claude exactly which rule to change.
@@ -276,7 +284,7 @@ New tokens to add to `styles.css` `:root` (all others already exist):
 ```
 --cor-linha-forte: #6B7280;
 --raio-pilula: 999px;  --raio-bloco: 10px;  --raio-chip: 8px;  --raio-icone: 8px;
---altura-toque: 44px;
+--altura-toque: 44px;  --largura-cta: 420px;
 --esp-1: 4px; --esp-2: 8px; --esp-3: 16px; --esp-4: 24px; --esp-5: 32px; --esp-6: 48px; --esp-7: 64px;
 ```
 
@@ -296,7 +304,7 @@ The labels already exist on the site; the contract fixes them as the canonical w
 |---------|------|
 | Primary CTA (commerce) | Adicionar ao Carrinho (existing, `product-*.html:138`) |
 | Primary CTA (home) | Ver loja |
-| Secondary CTA | O estúdio / Contactar (existing) |
+| Secondary CTA | Conhecer o estúdio (hero ghost button, was "O estúdio") Contactar o estúdio (final CTA band, was "Contactar") and Conhecer o estúdio (dark button in the about teaser, was "Sobre o estúdio"): all three are buttons, so they take verb + noun. The header nav items "Sobre", "Loja" etc. are navigation labels, not CTAs, and keep their existing text. Update `index.html:45,197` and `about.html` hero ghost button text to match |
 | Form submit | Enviar mensagem (existing, `about.html:240`) |
 | Action link pattern | verb phrase + " →", sentence case: "Ver toda a loja →", "Ver todos os projetos →" |
 | Empty state heading | not applicable to buttons and links in this phase (cart empty state belongs to Snipcart; reviews empty state is Phase 4) |
