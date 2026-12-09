@@ -43,7 +43,7 @@ User reviewed the canvas "Botões e ligações — um problema de cada vez" (htt
 - **D-10 Button radius: Option B.** 10px corners on every button (auto-width and block alike). Chips and icon buttons keep 8px. Implement as token values (`--raio-pilula` set to 10px, or the planner may fold it into one radius token); no pill shapes remain.
 - **D-11 Footer (board 08): "Depois" approved.** Footer links 16px / 400, `--cor-texto-2`, underlined, 44px rows; social icons become 44×44 `btn--icon`.
 - **D-12 Contact form (board 11): "Depois" approved.** Busy state "A enviar…"; error line in `--cor-erro-sobre-escuro: #FCA5A5` (8.22:1 on #212427); success line "Mensagem enviada. Respondemos em 2–3 dias úteis." No checkpoint needed for these anymore.
-- Still open: whether reCAPTCHA is on for Formspree form `mjybyvok` (user not yet answered); keep progressive enhancement and a manual check.
+- **D-13 Formspree:** reCAPTCHA is OFF on form `mjybyvok` (user confirmed 2026-12-09), so the in-page fetch submit is expected to work. Keep progressive enhancement (unchanged no-JS POST) and the post-deploy manual test message.
 
 </decisions>
 
