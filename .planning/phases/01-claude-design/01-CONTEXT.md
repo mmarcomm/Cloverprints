@@ -38,6 +38,13 @@ Not in this phase: grid/spacing rework (Phase 2), type scale (Phase 3), shop red
 - How Button variants are grouped (kind × size × state), as long as every current button maps to one variant.
 - Whether to build pages at 1440 and 390 widths, or one width first.
 
+### Decisions from the canvas review (2026-12-09)
+User reviewed the canvas "Botões e ligações — um problema de cada vez" (https://claude.ai/artifact/GsYYQmEsSdGSEwGB4EmxaD) and answered:
+- **D-10 Button radius: Option B.** 10px corners on every button (auto-width and block alike). Chips and icon buttons keep 8px. Implement as token values (`--raio-pilula` set to 10px, or the planner may fold it into one radius token); no pill shapes remain.
+- **D-11 Footer (board 08): "Depois" approved.** Footer links 16px / 400, `--cor-texto-2`, underlined, 44px rows; social icons become 44×44 `btn--icon`.
+- **D-12 Contact form (board 11): "Depois" approved.** Busy state "A enviar…"; error line in `--cor-erro-sobre-escuro: #FCA5A5` (8.22:1 on #212427); success line "Mensagem enviada. Respondemos em 2–3 dias úteis." No checkpoint needed for these anymore.
+- Still open: whether reCAPTCHA is on for Formspree form `mjybyvok` (user not yet answered); keep progressive enhancement and a manual check.
+
 </decisions>
 
 <canonical_refs>
