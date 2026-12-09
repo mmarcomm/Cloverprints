@@ -23,7 +23,22 @@ The colour pass is done (59ca02b). This milestone first sets up Claude Design as
   2. The website pages are on a Claude Design canvas built from that system, matching the live site.
   3. A tweak made in Claude Design to the button or link style reaches the CSS and every page that uses it, with nothing installed on the PC.
   4. A short routine says how to open it, tweak, and ask Claude to apply it.
-**Plans**: TBD
+**Plans**: 13 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Tokens and the Button/Link contract in styles.css; tokens.cjs export/apply; test harness (wave 1)
+- [ ] 01-13-PLAN.md — Deploy exposure: reproduce what GitHub Pages publishes; user decision; apply it (wave 1)
+- [ ] 01-02-PLAN.md — Token sync: snapshot, diff, apply with refusals, status; propagation on all pages (wave 2)
+- [ ] 01-03-PLAN.md — Verification harness: pre-phase inventory, site-check, css-vars, expected deltas (wave 2)
+- [ ] 01-04-PLAN.md — Design System tree (Button, Link, cover, brand book) and its publish C1/C2 (wave 3)
+- [ ] 01-05-PLAN.md — Header and footer on the contract; aria-current; footer cleanup (wave 3)
+- [ ] 01-06-PLAN.md — Home and project pages on the contract (wave 3)
+- [ ] 01-07-PLAN.md — About page and the contact form states (wave 3)
+- [ ] 01-08-PLAN.md — Product pages: add-to-cart, size chips, size guide, product strip (wave 3)
+- [ ] 01-09-PLAN.md — FAQ, policy pages and 404 links (wave 3)
+- [ ] 01-10-PLAN.md — Dead CSS cleanup, form-partial decision, full phase suite (wave 4)
+- [ ] 01-11-PLAN.md — Pages canvas generated from the site and published C3/C4 (wave 5)
+- [ ] 01-12-PLAN.md — The routine and the C6 rehearsal with a real tweak (wave 6)
 
 ### Phase 2: Grelha, layout e espaçamento
 **Goal**: Apply the 2026-12-09 research: one container width and gutter, 3 breakpoints, 4/8 px spacing.
