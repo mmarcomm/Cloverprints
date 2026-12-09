@@ -1,6 +1,13 @@
 ---
-gsd_state_version: '1.0'
+gsd_state_version: "1.0"
+current_phase: 1
+current_phase_name: Claude Design
 status: planning
+stopped_at: Phase 1 UI-SPEC approved
+last_updated: "2026-12-09T18:38:16.110Z"
+last_activity: 2026-12-09
+last_activity_desc: GSD set up from existing work; phase 1 context gathered
+state_head: 23dbe3e9e967cb1dfd51ef5013d5f7d16c01a8dd
 progress:
   total_phases: 5
   completed_phases: 0
@@ -37,3 +44,9 @@ Progress: [░░░░░░░░░░] 0%
 
 ### Blockers/Concerns
 - Pages deploy uploads the whole repo, including `.claude/` and `.planning/`, if merged to `main`.
+
+## Session
+
+**Last session:** 2026-12-09T18:38:16.088Z
+**Stopped at:** Phase 1 UI-SPEC approved
+**Resume file:** .planning/phases/01-claude-design/01-UI-SPEC.md
