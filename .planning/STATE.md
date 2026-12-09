@@ -32,8 +32,8 @@ Progress: [░░░░░░░░░░] 0%
 ### Decisions
 - Claude Design is the only design tool; Figma is dropped (2026-12-09).
 - Work happens in cloud sessions from the Claude app; nothing installed on the PC.
+- Daily research (08:33) now writes to the Claude Design canvas https://claude.ai/artifact/3TjPWZcXThucEsA9B3MTMP (2026-12-09).
 - No third-party Figma bridges (DesignAgent rejected by the user).
 
 ### Blockers/Concerns
-- Daily research routine still writes to Figma and fails on the Starter limit; needs redirecting.
 - Pages deploy uploads the whole repo, including `.claude/` and `.planning/`, if merged to `main`.

@@ -90,7 +90,7 @@ Not in this phase: grid/spacing rework (Phase 2), type scale (Phase 3), shop red
 <deferred>
 ## Deferred Ideas
 
-- Daily research routine (08:33) still writes to the Figma research file and fails on the limit; redirect it to Claude Design or chat output. Needs the user's go-ahead.
+- Daily research routine redirected to the Claude Design canvas "Clover Prints — Pesquisa de design" (https://claude.ai/artifact/3TjPWZcXThucEsA9B3MTMP) on 2026-12-09.
 - Exclude `.claude/` and `.planning/` from the GitHub Pages upload before merging to `main`.
 - Cards and lists, spacing/grid, type and colour as consistency targets → Phases 2–4.
 
