@@ -1,0 +1,38 @@
+{
+  "contract": "1.0.0",
+  "flavor": "core",
+  "milestone": null,
+  "phases": [
+    {
+      "number": "1",
+      "name": "Claude Design",
+      "status": "pending"
+    },
+    {
+      "number": "2",
+      "name": "Grelha, layout e espaçamento",
+      "status": "pending"
+    },
+    {
+      "number": "3",
+      "name": "Tipografia",
+      "status": "pending"
+    },
+    {
+      "number": "4",
+      "name": "Loja e produto",
+      "status": "pending"
+    },
+    {
+      "number": "5",
+      "name": "Acessibilidade",
+      "status": "pending"
+    }
+  ],
+  "next": {
+    "command": "/gsd-progress --next",
+    "label": "Advance to the next step",
+    "reason": "Phase 1 of 5 · 0% · executing"
+  },
+  "updated_at": "2026-12-09T20:18:26.026Z"
+}
