@@ -1,7 +1,8 @@
 ---
 phase: "01"
 slug: claude-design
-status: draft
+status: approved
+reviewed_at: "2026-12-09"
 shadcn_initialized: false
 preset: none
 created: "2026-12-09"
@@ -309,7 +310,8 @@ The labels already exist on the site; the contract fixes them as the canonical w
 | Action link pattern | verb phrase + " →", sentence case: "Ver toda a loja →", "Ver todos os projetos →" |
 | Empty state heading | not applicable to buttons and links in this phase (cart empty state belongs to Snipcart; reviews empty state is Phase 4) |
 | Empty state body | not applicable (see above) |
-| Error state | Button level only: unavailable size reads "Esgotado neste tamanho" (existing, `product-detail.js:143,165`); form failure text is not part of this phase and stays as is |
+| Error state | Unavailable size reads "Esgotado neste tamanho" (existing, `product-detail.js:143,165`). Contact form send failure: one line under the submit button, colour `--cor-erro` #B91C1C, `role="alert"`: "Não foi possível enviar a mensagem. Tente de novo ou escreva para info@cloverprints.com." |
+| Busy state (form submit) | While the Formspree request is in flight the button reads "A enviar…", has `aria-busy="true"` and `disabled`; it returns to "Enviar mensagem" on success or failure |
 | Destructive confirmation | none: this phase has no destructive action |
 
 Icon-only buttons keep `aria-label` in pt-PT: "Abrir carrinho", "Abrir menu", "Fechar menu" (existing).
@@ -318,19 +320,24 @@ Icon-only buttons keep `aria-label` in pt-PT: "Abrir carrinho", "Abrir menu", "F
 
 ## UI Considerations
 
-Applicable state considerations resolved: 6 covered, 2 backstop, 1 unresolved.
+Resolved with the user on 2026-12-09 (ui-consideration probe: 8 elements, 33 candidate considerations; propose-then-confirm accepted the detected kinds).
 
-| Category | Element(s) | Status | Resolution / Reason |
-|----------|------------|--------|---------------------|
-| disabled | `btn--primary`, `btn--dark`, `btn--inverse`, `btn--outline-inverse` | ✅ covered | Each kind has a disabled style (table in Button Contract); disabled buttons use the `disabled` attribute and show `cursor:not-allowed` |
-| focus | every button and link kind | ✅ covered | One ring rule per surface (2px `--cor-foco` offset 2px on light, 2px white offset 3px on dark); today only 4 of 23 inventoried rows have one |
-| hover on touch | all kinds | ✅ covered | hover rules live inside `@media (hover:hover)` so no hover state sticks on phones |
-| selected | `btn--chip` size selector | ✅ covered | `.active` plus `aria-pressed="true"`; unavailable size uses `aria-disabled` and keeps the stock note readable |
-| touch target | all button kinds, nav lists, footer lists | ✅ covered | `--altura-toque` 44px; inline sentence links exempt (WCAG 2.5.8) |
-| long text | `btn` with a long pt-PT label ("Adicionar ao Carrinho" at 390px in the sticky bar with price) | ✅ covered | `white-space: nowrap` on buttons, `flex:1; min-width:0` on the sticky CTA; label must fit at 390px (verify on canvas and in the browser) |
-| loading / busy | add-to-cart while Snipcart opens | 🧪 backstop | no loading state exists today; visual test at 390px that a double tap does not create a layout shift. If a spinner is wanted it is a later addition |
-| icon-only name | `btn--icon` | 🧪 backstop | `aria-label` present today; verify it survives the class rename |
-| menu-button focus | `<label for>` toggle for the mobile menu | ⚠ unresolved | A `<label>` is not keyboard focusable by default; the visual ring is defined but making it reachable is a markup change tracked in Phase 5 (A11Y-01) |
+| Element | Category | Status | Resolution |
+|---------|----------|--------|------------|
+| E1 `btn--primary` "Adicionar ao Carrinho" | loading | dismissed | User choice: no busy state, keep today's behaviour; Snipcart's cart panel is the feedback |
+| E1 / E5 add-to-cart (incl. sticky bar) | error | dismissed | Cart errors are shown by Snipcart's own UI, outside the site's CSS |
+| E8 form submit "Enviar mensagem" | loading | resolved (explicit) | Button reads "A enviar…", `disabled` + `aria-busy="true"` while the Formspree request runs (Copywriting Contract, Busy state) |
+| E8 form submit | error | resolved (explicit) | One `role="alert"` line under the button with the copy in Copywriting Contract, Error state; button re-enabled |
+| E8 form submit | empty / partial | dismissed | Field validation is the browser's `required`; not a button state |
+| all buttons E1–E5, E8 | long-text | resolved (explicit) | User choice: labels always stay on one line (`white-space: nowrap`); copy must be written to fit at 390px. Truth: every button label in the Copywriting Contract fits on one line inside its button at 390px wide, including "Adicionar ao Carrinho" next to the price in the sticky bar |
+| E6 text links | long-text / overflow | resolved (explicit) | Inline links wrap with the sentence; long URLs use `overflow-wrap: anywhere` |
+| E3 size chips | loading / error / long-text | dismissed | Sizes come from `products.json` with fixed short labels (XS–XXL); no async load; unavailable sizes covered by the selected/disabled states |
+| E4 icon buttons | empty / loading / error / populated / overflow / long-text | dismissed | Fixed header icons with no data; cart count is rendered by Snipcart |
+| E7 nav and footer links | empty / loading / error / populated / partial / overflow / zero-one-many / long-text | dismissed | Lists are fixed in `header.html` / `footer.html` (same links on every page); no data source |
+| E2 home buttons | loading / error | dismissed | Plain links to other pages; no async action |
+| all kinds | disabled, focus, hover-on-touch, selected, touch target | resolved (explicit) | As specified in Button Contract and Link Contract (disabled styles per kind; one focus ring rule per surface; hover inside `@media (hover:hover)`; chip `aria-pressed`; `--altura-toque` 44px) |
+| `btn--icon` | accessible name | resolved (backstop) | `{ statement: "aria-label in pt-PT survives the class rename", verification: backstop }` |
+| menu-button | keyboard focus | ⚠ unresolved — planner must treat as assumption | `<label for>` toggle is not keyboard-focusable; visual ring defined here, markup fix tracked in Phase 5 (A11Y-01) |
 
 ---
 
@@ -347,12 +354,12 @@ External dependencies that stay: Adobe Typekit stylesheet (Halyard), PhotoSwipe 
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
-- [ ] Dimension 7 Inventory Provenance: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: PASS
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
+- [x] Dimension 7 Inventory Provenance: PASS
 
-**Approval:** pending
+**Approval:** approved 2026-12-09 (gsd-ui-checker, after 1 revision)
