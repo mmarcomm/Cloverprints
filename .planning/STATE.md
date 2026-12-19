@@ -43,6 +43,8 @@ Progress: [░░░░░░░░░░] 0%
 - No third-party Figma bridges (DesignAgent rejected by the user).
 - 2026-12-19 quick fix (outside Phase 1 plans): product pages no longer say «Portes grátis»; «Retoma grátis» → «Devolução grátis em 14 dias»; the shipping/returns panel promises no day counts and no Europe shipping and links to the policies; the «Restam apenas N unidades» note and the local stock deduction are gone (only «Esgotado» shows). Plan 01-08 touches the same files: re-read them before executing.
 - Open, waiting for the user: 14 vs 30 days of free returns; how to get real stock (Snipcart inventory options); policy texts say 30 days for manufacturing defects, which looks at odds with the 3-year legal guarantee (DL 84/2021).
+- Deferred by the user (2026-12-19): how header/footer stop depending on fetch (options: static fallback in HTML, build script copying header.html/footer.html into the 15 pages, manual copies, or a site generator); menu below 1401px (real button with aria-expanded, optional arrow keys, full menu from 1024px). Not a priority; revisit before plan 01-05.
+- Stock: option A chosen (no counts shown; 0 in window.__STOCK = sold out). The user enables per-size inventory in the Snipcart dashboard.
 
 ### Blockers/Concerns
 - Pages deploy uploads the whole repo, including `.claude/` and `.planning/`, if merged to `main`.
