@@ -213,10 +213,12 @@ function addCurrentSelectionToCart() {
         ...PRODUCT,
         quantity: 1,
         customFields: [
-            // `options` must match the crawlable definition so Snipcart
-            // renders these as dropdowns and accepts the selected `value`.
-            { name: 'Tamanho', options: 'XS|S|M|L|XL|XXL', value: selectedSize },
-            { name: 'Cor', options: 'Branco', value: selectedColor },
+            // `options` must match the crawlable definition. `type: 'dropdown'`
+            // is required with the JS API: without it Snipcart stores the
+            // field with an empty type and the cart hides it, so the
+            // customer can neither see nor change the size there.
+            { name: 'Tamanho', type: 'dropdown', options: 'XS|S|M|L|XL|XXL', value: selectedSize },
+            { name: 'Cor', type: 'dropdown', options: 'Branco', value: selectedColor },
         ],
     };
 
