@@ -474,6 +474,11 @@
     color: var(--cor-erro);
 }
 
+/* Nothing to say while the size is available: take no space */
+.stock-note:empty {
+    display: none;
+}
+
 /* ---- Shipping / trust row ---- */
 .trust-row {
     display: flex;
@@ -566,6 +571,17 @@
 .accordion-item.open .accordion-panel-inner {
     opacity: 1;
     padding-bottom: 1rem;
+}
+
+/* Links inside panels (shipping/returns policy, email) */
+.accordion-panel-inner a {
+    color: var(--cor-acao);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.accordion-panel-inner a:hover {
+    color: var(--cor-acao-hover);
 }
 
 /* ---- Reviews ---- */

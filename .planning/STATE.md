@@ -41,6 +41,8 @@ Progress: [░░░░░░░░░░] 0%
 - Work happens in cloud sessions from the Claude app; nothing installed on the PC.
 - Daily research (08:33) now writes to the Claude Design canvas https://claude.ai/artifact/3TjPWZcXThucEsA9B3MTMP (2026-12-09).
 - No third-party Figma bridges (DesignAgent rejected by the user).
+- 2026-12-19 quick fix (outside Phase 1 plans): product pages no longer say «Portes grátis»; «Retoma grátis» → «Devolução grátis em 14 dias»; the shipping/returns panel promises no day counts and no Europe shipping and links to the policies; the «Restam apenas N unidades» note and the local stock deduction are gone (only «Esgotado» shows). Plan 01-08 touches the same files: re-read them before executing.
+- Open, waiting for the user: 14 vs 30 days of free returns; how to get real stock (Snipcart inventory options); policy texts say 30 days for manufacturing defects, which looks at odds with the 3-year legal guarantee (DL 84/2021).
 
 ### Blockers/Concerns
 - Pages deploy uploads the whole repo, including `.claude/` and `.planning/`, if merged to `main`.

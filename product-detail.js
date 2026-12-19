@@ -138,12 +138,15 @@ function renderStockNote() {
     const note = document.getElementById('stockNote');
     if (!note) return;
 
+    // Only say a size is sold out. No "only N left" counts: these numbers
+    // are typed by hand, not read from a live inventory, so showing them
+    // would be false scarcity.
     const stock = STOCK[selectedSize] || 0;
     if (stock === 0) {
         note.textContent = `Esgotado neste tamanho (${selectedSize})`;
         note.classList.add('out');
     } else {
-        note.textContent = `Restam apenas ${stock} unidade${stock === 1 ? '' : 's'} neste tamanho`;
+        note.textContent = '';
         note.classList.remove('out');
     }
 }
@@ -217,14 +220,10 @@ function addCurrentSelectionToCart() {
         ],
     };
 
-    const onAdded = () => {
-        // Simulated local inventory deduction; a real store would rely on
-        // Snipcart's own variant inventory management synced server-side.
-        STOCK[selectedSize] = Math.max(0, STOCK[selectedSize] - 1);
-        renderSizeAvailability();
-        renderStockNote();
-        renderAddToCartButtons();
-    };
+    // No local stock deduction: the page has no live inventory, so a
+    // browser-only count would drift from reality. Real stock lives in
+    // Snipcart (blocked at checkout when a size runs out).
+    const onAdded = () => {};
 
     if (window.Snipcart) {
         window.Snipcart.api.cart.items.add(productDefinition).then(onAdded);
