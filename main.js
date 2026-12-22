@@ -103,13 +103,20 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+/* ---- Preço em euros: «60 €», «9.99 €» ----
+   Regra da casa: símbolo depois do número, espaço que não parte (U+00A0)
+   e ponto nos cêntimos. Valores redondos sem «.00». Sem separador de milhares. */
+function formatEuro(value) {
+    const n = Number(value);
+    const num = Number.isInteger(n) ? String(n) : n.toFixed(2);
+    return num + '\u00A0€';
+}
+
 /* ---- Product grid renderer (store.html) ---- */
 function renderProductGrid(products, grid) {
     grid.innerHTML = '';
     Object.values(products).forEach(p => {
-        const price = Number(p.price).toLocaleString('pt-PT', {
-            style: 'currency', currency: 'EUR', minimumFractionDigits: 0
-        });
+        const price = formatEuro(p.price);
         const badge = p.badge
             ? `<span class="product-badge">${p.badge}</span>`
             : '';
