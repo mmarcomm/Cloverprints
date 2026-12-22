@@ -68,6 +68,9 @@
 	--cor-foco: var(--verde-floresta);   /* contorno de foco: 7,97:1, acima dos 3:1 */
 	--cor-destaque-escuro: var(--st);    /* ciano, SÓ sobre fundo escuro */
 	--cor-erro: #B91C1C;                 /* 6,36:1 em #FDFDFD */
+	--cor-texto-3: #5F6670;              /* texto terciário: 5,27:1 em #F4F4F4 (era #6B7280, 4,40:1) */
+	/* Letra do site, com plano B: se o Adobe Fonts falhar, usa a letra sem serifa do sistema */
+	--font-sans: "Halyard Text Regular", halyard-text, halyard-display, system-ui, sans-serif;
 }
 
 /* Num ecrã de gama larga o rebento pode ir mais longe do que o sRGB permite:
@@ -79,12 +82,17 @@
 }
 
 body {
-	font-family: Halyard Text Regular, halyard-text, halyard-display;
+	font-family: var(--font-sans);
 	background-color: var(--fi);
 	margin-top: 0px;
 	margin-right: 0px;
 	margin-bottom: 0px;
 	margin-left: 0px;
+}
+
+/* Botões e campos herdam a letra do site (por defeito o browser usa Arial) */
+button, input, select, textarea {
+	font-family: inherit;
 }
 
 
@@ -184,11 +192,11 @@ h4 {
 
         .banner__eyebrow {
             display: inline-block;
-            font-size: 0.6875rem;
+            font-size: 0.75rem;
             font-weight: 500;
-            letter-spacing: 0.18em;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: rgba(255,255,255,0.45);
+            color: rgba(255,255,255,0.58); /* 6,17:1 em #212427 (era 0.45, 4,32:1) */
             margin-bottom: 1.25rem;
         }
 
@@ -252,7 +260,7 @@ h4 {
             right: 1.25rem;
             bottom: 1rem;
             z-index: 1;
-            font-size: 0.625rem;
+            font-size: 0.75rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: rgba(255,255,255,0.4);
@@ -297,7 +305,7 @@ h4 {
         }
 
         .section-badge {
-            font-size: 0.6875rem;
+            font-size: 0.75rem;
             font-weight: 500;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -357,10 +365,10 @@ h4 {
 
         .product-category {
             display: block;
-            font-size: 0.6875rem;
+            font-size: 0.75rem;
             color: var(--cor-texto-2);
             text-transform: uppercase;
-            letter-spacing: 0.12em;
+            letter-spacing: 0.1em;
             margin-bottom: 0.75rem;
         }
 
@@ -377,7 +385,7 @@ h4 {
             left: 0.75rem;
             background: var(--cor-fundo-escuro);
             color: #fff;
-            font-size: 0.625rem;
+            font-size: 0.75rem;
             font-weight: 600;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -418,7 +426,7 @@ h4 {
         }
 
         .footer-section a {
-            color: #6b7280;
+            color: var(--cor-texto-3);
             text-decoration: none;
             transition: color 0.2s ease;
         }
@@ -431,7 +439,7 @@ h4 {
             border-top: 1px solid var(--cor-linha);
             padding-top: 2rem;
             text-align: center;
-            color: #6b7280;
+            color: var(--cor-texto-3);
         }
         
 .smaller-icon {
@@ -481,4 +489,38 @@ html {
     html {
         scroll-behavior: smooth;
     }
+}
+
+/* ---- Texto corrido: linhas de leitura confortável (E29) ----
+   Acima de ~75 caracteres por linha o olho perde-se ao mudar de linha.
+   max-width só limita: em colunas já estreitas não muda nada.
+   Na Halyard, 1ch (a largura do «0») vale cerca de 1,5 letras de texto:
+   46ch dá no máximo uns 70 caracteres por linha. */
+.home-about__body p, .home-value__desc, .home-section__lead,
+.sobre-story__text, .studio-intro, .studio-service__desc, .sobre-pessoa__bio, .conectar__text,
+.proj-featured__desc, .proj-card__desc, .event-desc,
+.ls-intro__body p, .ls-principle__desc,
+.ns-section__lead, .ns-note__desc,
+.product-details p,
+.faq-item__a p, .legal-section__text, .legal-section__note, .legal-section__lead, .legal-list li {
+	max-width: 46ch;
+}
+
+/* ---- Menos movimento para quem o pediu (E13) ----
+   Quem desliga as animações no telemóvel ou computador deixa de ver
+   cartões e botões a saltar, imagens a crescer e transições. */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+	.banner-btn:hover, .home-btn:hover, .home-pillar:hover, .ns-browser:hover,
+	.swatch:hover, .cta-primary:hover, a.footer-icons:hover img,
+	.product-card:hover .product-image, .gallery-main:hover img,
+	.product-nav__btn--prev:hover .product-nav__arrow,
+	.product-nav__btn--next:hover .product-nav__arrow {
+		transform: none !important;
+	}
 }

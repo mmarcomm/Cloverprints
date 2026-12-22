@@ -289,7 +289,7 @@
 	border-radius: 4px;
 	box-sizing: border-box;
 	font-size: 15px;
-	font-family: Halyard Text Regular, halyard-text, halyard-display;
+	font-family: var(--font-sans);
 	font-weight: 100;
 	resize: vertical;
 	min-height: 100px;
@@ -384,7 +384,7 @@
 }
 
 .tablecopy.letra12 {
-	font-size: 10px;
+	font-size: 0.75rem;
 }
 
 

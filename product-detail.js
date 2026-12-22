@@ -41,7 +41,50 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStockNote();
     renderAddToCartButtons();
     initProductNav();
+    injectProductSchema();
 });
+
+/* ---- Ficha de produto para o Google (E18) ----
+   Gera o JSON-LD a partir de window.__PRODUCT e window.__STOCK, por isso
+   o preço e a disponibilidade ficam sempre iguais aos da página: não há
+   uma terceira lista para manter. Imagem e endereço vêm do og:image e do canonical. */
+function injectProductSchema() {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const ogImage = document.querySelector('meta[property="og:image"]');
+    const url = canonical ? canonical.href : location.href;
+    const inStock = Object.values(STOCK).some(n => n > 0);
+    const data = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: PRODUCT.name,
+        description: PRODUCT.description,
+        sku: PRODUCT.id,
+        image: ogImage ? [ogImage.content] : [new URL(PRODUCT.image, url).href],
+        brand: { '@type': 'Brand', name: 'Cloverprints' },
+        category: (PRODUCT.categories || [])[0],
+        offers: {
+            '@type': 'Offer',
+            url,
+            priceCurrency: 'EUR',
+            price: Number(PRODUCT.price).toFixed(2),
+            availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: { '@type': 'Organization', name: 'Cloverprints' },
+            hasMerchantReturnPolicy: {
+                '@type': 'MerchantReturnPolicy',
+                applicableCountry: 'PT',
+                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+                merchantReturnDays: 14,
+                returnMethod: 'https://schema.org/ReturnByMail',
+                returnFees: 'https://schema.org/FreeReturn',
+            },
+        },
+    };
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify(data);
+    document.head.appendChild(el);
+}
 
 function loadComponent(url, placeholderId) {
     const el = document.getElementById(placeholderId);

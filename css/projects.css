@@ -55,9 +55,9 @@
 }
 
 .proj-placeholder-series {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.25);
 }
@@ -71,9 +71,9 @@
 
 .proj-tag {
     display: inline-block;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     margin-bottom: 0.75rem;
@@ -90,7 +90,7 @@
 
 .proj-featured__year {
     font-size: 0.8125rem;
-    color: #6b7280;
+    color: var(--cor-texto-3);
     margin-bottom: 1.75rem;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -119,9 +119,9 @@
 }
 
 .proj-meta-label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     min-width: 4.5rem;
@@ -215,9 +215,9 @@
 .proj-card__year {
     position: relative;
     z-index: 1;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.95);
     text-shadow: 0 1px 4px rgba(0,0,0,0.55);
@@ -236,9 +236,9 @@
 }
 
 .proj-card__desc {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
-    color: #6b7280;
+    color: var(--cor-texto-3);
 }
 
 /* ---- Events ---- */
@@ -289,9 +289,9 @@
 }
 
 .event-month {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     margin-top: 0.25rem;
@@ -299,9 +299,9 @@
 
 .event-tag {
     display: inline-block;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     margin-bottom: 0.4rem;
@@ -316,9 +316,9 @@
 }
 
 .event-desc {
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.7;
-    color: #6b7280;
+    color: var(--cor-texto-3);
     margin-bottom: 0.6rem;
 }
 
@@ -342,7 +342,7 @@
 .event-badge {
     display: inline-flex;
     align-items: center;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -377,7 +377,7 @@
 }
 
 .breadcrumb a {
-    color: #6b7280;
+    color: var(--cor-texto-3);
     text-decoration: none;
 }
 

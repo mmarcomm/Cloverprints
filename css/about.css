@@ -85,9 +85,9 @@
 }
 
 .sobre-aside__label {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     display: block;
@@ -117,9 +117,9 @@
 }
 
 .fact-label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
 }
@@ -149,9 +149,9 @@
 
 .value-item__num {
     display: block;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.1em;
     color: var(--cor-texto-2);
     margin-bottom: 0.875rem;
 }
@@ -165,9 +165,9 @@
 }
 
 .value-item__desc {
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.75;
-    color: #6b7280;
+    color: var(--cor-texto-3);
 }
 
 /* ---- Studio services ---- */
@@ -184,8 +184,8 @@
 .studio-intro {
     font-size: 0.9375rem;
     line-height: 1.8;
-    color: #6b7280;
-    max-width: 42rem;
+    color: var(--cor-texto-3);
+    max-width: 46ch; /* E29: cerca de 70 caracteres por linha */
     margin: 0.75rem 0 2.5rem;
 }
 
@@ -204,9 +204,9 @@
 
 .studio-service__tag {
     display: inline-block;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     margin-bottom: 0.875rem;
@@ -221,9 +221,19 @@
 }
 
 .studio-service__desc {
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.75;
-    color: #6b7280;
+    color: var(--cor-texto-3);
+}
+
+/* Ligação dentro do texto: cor do site e sublinhado, para não parecer texto normal */
+.studio-service__desc a {
+    color: var(--cor-acao);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.studio-service__desc a:hover {
+    color: var(--cor-acao-hover);
 }
 
 /* ---- Person ---- */
@@ -265,9 +275,9 @@
 }
 
 .sobre-pessoa__label {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     display: block;
@@ -321,9 +331,9 @@
 }
 
 .conectar__eyebrow {
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.35);
     display: block;
@@ -359,9 +369,9 @@
 }
 
 .conectar__info-label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.3);
 }
@@ -391,9 +401,9 @@
 }
 
 .form-label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255,255,255,0.35);
 }

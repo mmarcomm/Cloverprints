@@ -34,9 +34,9 @@
 
 .ls-hero__eyebrow {
     display: block;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #000;
     margin-bottom: 1.25rem;
@@ -202,9 +202,9 @@
    broken image, especially on a phone where each card fills the width. The
    label says what it is, so the gap becomes a stated fact rather than a bug. */
 .ls-mural-card__pending {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ls-green);
 }
@@ -317,9 +317,9 @@
 
 
 .ls-mural-card__number {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     color: var(--ls-green);
     margin-bottom: 0.75rem;
 }
@@ -333,9 +333,9 @@
 }
 
 .ls-mural-card__desc {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
-    color: #6b7280;
+    color: var(--cor-texto-3);
 }
 
 /* ---- Approach ---- */
@@ -366,9 +366,9 @@
 }
 
 .ls-principle__num {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     color: var(--ls-green);
     padding-top: 0.2rem;
 }
@@ -382,7 +382,7 @@
 }
 
 .ls-principle__desc {
-    font-size: 0.875rem;
+    font-size: 1rem;
     line-height: 1.75;
     color: rgba(255,255,255,0.5);
 }
@@ -419,9 +419,9 @@
 }
 
 .ls-del__desc {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
-    color: #6b7280;
+    color: var(--cor-texto-3);
 }
 
 /* ---- Team ---- */

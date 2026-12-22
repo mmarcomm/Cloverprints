@@ -20,10 +20,10 @@
 
 .banner__meta {
     display: block;
-    font-size: 0.6875rem;
-    letter-spacing: 0.12em;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.58); /* 6,17:1 em #212427 (era 0.4, 3,72:1) */
     margin-top: 1.75rem;
 }
 
@@ -56,9 +56,9 @@
 
 .legal-section__num {
     display: block;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-acao);
     margin-bottom: 0.75rem;
@@ -91,7 +91,7 @@
 }
 
 .legal-section__note {
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
     color: var(--cor-texto-2);
     margin-top: 1rem;
@@ -157,7 +157,7 @@
 
 .legal-list--numbered li::before {
     content: counter(step, decimal-leading-zero);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--cor-acao);
@@ -178,9 +178,9 @@
 }
 
 .legal-fact__label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
 }
@@ -208,9 +208,9 @@
 
 .legal-item__title {
     display: block;
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
     margin-bottom: 0.75rem;
@@ -219,7 +219,7 @@
 .legal-item p {
     font-size: 0.875rem;
     line-height: 1.75;
-    color: #6b7280;
+    color: var(--cor-texto-3);
     margin: 0;
 }
 
@@ -238,9 +238,9 @@
 }
 
 .legal-table__row--header .legal-table__cell {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
 }
@@ -275,9 +275,9 @@
 }
 
 .legal-contact__label {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--cor-texto-2);
 }
@@ -471,9 +471,9 @@
 
     .legal-table__cell::before {
         content: attr(data-label) " ";
-        font-size: 0.625rem;
+        font-size: 0.75rem;
         font-weight: 500;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--cor-texto-2);
     }

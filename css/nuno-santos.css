@@ -40,9 +40,9 @@
 
 .ns-hero__eyebrow {
     display: block;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ns-green);
     margin-bottom: 1.25rem;
@@ -141,7 +141,7 @@
     font-size: 1rem;
     line-height: 1.75;
     color: var(--cor-texto-2);
-    max-width: 42rem;
+    max-width: 46ch; /* E29: cerca de 70 caracteres por linha */
     margin: 1.5rem 0 2.5rem;
 }
 
@@ -198,7 +198,7 @@
     border-radius: 2rem;
     padding: 0.4rem 1rem;
     font-size: 0.8125rem;
-    color: #6b7280;
+    color: var(--cor-texto-3);
     letter-spacing: 0.02em;
 }
 
@@ -332,7 +332,7 @@
 }
 
 .ns-post__tag {
-    font-size: 0.625rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
