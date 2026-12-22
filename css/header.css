@@ -6,7 +6,9 @@
    Mobile (≤1400px): compact fixed bar + top dropdown.
    ============================================================ */
 
-header {
+/* .site-header: header.html usa uma div, porque cada página já tem o
+   <header id="header-placeholder"> (um só cabeçalho para os leitores de ecrã). */
+header, .site-header {
     position: sticky;
     top: 0;
     z-index: 10;
@@ -213,7 +215,7 @@ header {
         padding-top: 56px;
     }
 
-    header {
+    header, .site-header {
         padding: 0;  /* remove desktop horizontal padding — fixed navbar ignores it anyway */
     }
 
