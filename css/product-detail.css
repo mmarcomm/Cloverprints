@@ -766,3 +766,22 @@
     .product-nav__hint { font-size: 0.75rem; }
     .product-nav__name { font-size: 0.875rem; }
 }
+
+/* ---- E40: alinhar a página de produto com o logótipo ----
+   O resto do site começa na mesma linha do logótipo: 24px até 1400px e
+   80px a 1440px (contentor de 80rem). O produto usava 1200px e mais duas
+   camadas de margem (16px + 24px), por isso começava fora dessa linha.
+   80rem + 2 × 1.5rem = a largura do cabeçalho mais as margens laterais. */
+.product-page,
+.breadcrumb,
+.product-nav,
+.reviews-section {
+    max-width: calc(80rem + 3rem);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.product-main {
+    padding-left: 0;
+    padding-right: 0;
+}
